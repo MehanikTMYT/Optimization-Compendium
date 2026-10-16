@@ -1,0 +1,2 @@
+# DEFAULT — JDK 25 ergonomics (G1, ergonomic pause target), only the common safety/logging flags + fixed heap.
+# Baseline for measurements; do not tune here.

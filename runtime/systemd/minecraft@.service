@@ -1,0 +1,37 @@
+# Template: /etc/systemd/system/minecraft@.service, instance = directory name under /srv/minecraft.
+# NOT installed automatically. Install: cp to /etc/systemd/system, put overrides in minecraft@<inst>.service.d/*.conf,
+# systemctl daemon-reload; systemctl enable --now minecraft@<inst>.
+[Unit]
+Description=Minecraft NeoForge server (%i)
+After=network-online.target
+Wants=network-online.target
+# Crash-loop guard: at most 3 restarts per 10 minutes, then stay failed for a human to look at.
+StartLimitIntervalSec=600
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=minecraft
+WorkingDirectory=/srv/minecraft/%i
+EnvironmentFile=-/srv/minecraft/%i/runtime.env
+ExecStart=/srv/minecraft/%i/start.sh
+# Graceful stop through the console FIFO (save-all + stop); systemd kills only after the timeout.
+ExecStop=/srv/minecraft/%i/stop.sh
+TimeoutStopSec=180
+KillMode=mixed
+Restart=on-failure
+RestartSec=30
+# Resource control (cgroup v2). MemoryMax is a hard cap ABOVE heap + native; MemoryHigh starts reclaim earlier.
+MemoryHigh=infinity
+MemoryMax=infinity
+CPUWeight=100
+OOMPolicy=stop
+Nice=0
+LimitNOFILE=65536
+# Hardening that does not affect the game
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

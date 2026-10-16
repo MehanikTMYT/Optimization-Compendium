@@ -1,0 +1,7 @@
+# Common to every profile (JDK 25). Heap is NOT set here: pick it per host, see README.md.
+-XX:+HeapDumpOnOutOfMemoryError
+-XX:HeapDumpPath=diag/
+-XX:+ExitOnOutOfMemoryError
+-XX:ErrorFile=diag/hs_err_pid%p.log
+-Xlog:gc*,safepoint:file=logs/gc.log:time,uptime,level,tags:filecount=5,filesize=20M
+-Dfile.encoding=UTF-8

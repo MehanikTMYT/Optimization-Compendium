@@ -1,0 +1,15 @@
+Optimization Compendium — one mod file containing these unmodified (except where noted) mods, each under its own
+license (full texts in LICENSES/):
+  FastSuite 7.0.0, FastWorkbench 10.0.0, FastFurnace 10.0.0 (+fleet cache-invalidation fix), Placebo 10.0.2
+      — Shadows_of_Fire, MIT
+  Clumps 26.1.2.1 — Jaredlll08, MIT
+  Alternate Current 1.9.0 — SpaceWalkerRS, MIT
+  ServerCore 1.5.19 — Wesley1808, MIT; files ported from Paper/Purpur/Airplane patches are GPL-3.0 (marked in its
+      sources, both texts in LICENSES/);
+      bundles snakeyaml/dazzleconf via jar-in-jar under their own licenses
+  FerriteCore 9.0.0 — malte0811, MIT
+  ModernFix 5.27.24 — embeddedt, LGPL-3.0 (sources: https://github.com/embeddedt/ModernFix)
+  Staaaaaaaaaaaack 1.8-port.2-mixed.2 — frankV (original), 26.1.2 port + Mixed Item Aggregation by the fleet (Codex), MIT
+      (sources: forks/Staaaaaaaaaaaack, branch port/26.1.2, commit 8d2fb232)
+Fleet change: FastFurnace drops its per-furnace recipe cache when the server reloads its data (see
+forks/optimization/FastFurnace, .fleet-orig/). Packaging: forks/.port-tools/merge-modjars.py.

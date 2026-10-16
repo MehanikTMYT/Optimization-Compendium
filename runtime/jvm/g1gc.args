@@ -1,0 +1,11 @@
+# G1GC — recommended VPS profile (candidate; final values come from the benchmark report).
+-XX:+UseG1GC
+-XX:MaxGCPauseMillis=100
+-XX:+ParallelRefProcEnabled
+-XX:G1HeapRegionSize=8M
+-XX:G1ReservePercent=15
+-XX:InitiatingHeapOccupancyPercent=20
+-XX:+UseStringDeduplication
+-XX:+PerfDisableSharedMem
+# Measured separately (see benchmarks): uncomment only if the COH run shows a gain.
+# -XX:+UseCompactObjectHeaders

@@ -1,0 +1,3 @@
+# DIAGNOSTIC — add to a profile for a limited session only (NMT summary has ~5-10% overhead; JFR "profile" more).
+-XX:NativeMemoryTracking=summary
+-XX:StartFlightRecording=name=mc,settings=profile,maxage=30m,maxsize=512m,disk=true,dumponexit=true,filename=diag/mc-exit.jfr

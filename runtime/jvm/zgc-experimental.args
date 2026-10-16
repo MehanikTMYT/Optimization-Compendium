@@ -1,0 +1,4 @@
+# ZGC (generational, the only ZGC mode in JDK 25) — EXPERIMENTAL; costs extra CPU/RSS on small VPS.
+-XX:+UseZGC
+# SoftMaxHeapSize takes an absolute size (e.g. -XX:SoftMaxHeapSize=5G for MC_HEAP=6G); set it per host if used.
+-XX:+PerfDisableSharedMem
