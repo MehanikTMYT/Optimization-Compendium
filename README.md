@@ -47,3 +47,35 @@ modern equivalents in the pack:
 | Lighting engine | vanilla 26.1 engine (ScalableLux optional, see roadmap) |
 | Chunk generation/IO threading | C2ME (QA in roadmap) |
 No gap was found that justifies own code now; pack-specific caches stay planned in "Modpack Performance Core".
+
+## 0.2.x — additions to the baseline
+
+| Mod (mod id) | Version in 0.2.0 / 0.2.1 | Side | License |
+|---|---|---|---|
+| Lithium (`lithium`) | 0.24.7 / 0.24.7 | both | LGPL-3.0-only |
+| ImmediatelyFast (`immediatelyfast`) | 1.15.3 / 1.15.3 | client | LGPL-3.0-or-later |
+| Optimized Block Entities (`obe`) | 1.1.52 / **1.2.6** | client | LGPL-3.0-or-later |
+| More Culling (`moreculling`) | 1.7.3-fleet.1 / 1.7.3-fleet.1 | both | GPL-3.0-only |
+| Particle Core (`particle_core`) | 0.3.2-fleet.1 / 0.3.2-fleet.1 | client | MIT |
+
+`0.2.1` changes one module version: **OBE 1.1.52 → 1.2.6** (official Modrinth release for NeoForge 26.1.2,
+SHA-1 `bc8aa22641d2245167f63c81ca6b8ff03a832903`, sources `maDU59/OptimisedBlockEntities` branch `neoforge-26.1.2`
+commit `d2be37f2`, `mod_version=1.2.6`, LGPL-3.0-or-later), plus a crash fix inside Particle Core
+(`me.fzzyhmstrs.particle_core.PcDisable`: static field order — `LOGGER`/`GSON` must be declared before
+`INSTANCE = new PcDisable()`; without it the client died at mod load with
+`ExceptionInInitializerError: "PcDisable.LOGGER" is null`, a Kotlin→Java port regression that a dedicated-server
+smoke cannot catch because `particle_core` is client-side). Only the two `PcDisable*.class` files change;
+mixin configs are byte-identical. Build: `./build.sh 0.2.1`; QA: `QA_REPORT.md`.
+
+### OBE notes
+- **Client-side only**: every mixin lives in the `client` array of `obe.mixins.json`, the `@Mod` constructor of
+  `fr.madu59.obe.OBE` is empty and no client class is referenced from it, so a dedicated server loads the mod id
+  and touches nothing else (verified by the 0.2.1 server smoke, see QA_REPORT.md).
+- **Merging is mechanically safe** (same rules as every other module: own mod id, own mixin config `obe.mixins.json`,
+  own access transformer `META-INF/obe_at.cfg`, own `assets/obe/*`), so OBE stays inside the Compendium instead of a
+  standalone JAR — installing both is impossible anyway (duplicate `obe` mod id).
+- Known mixin overlaps with pack modules (audit tool `.port-tools/mixin-overlap.py`): `AbstractSignRenderer`
+  (OBE / ImmediatelyFast sign-text / More Culling / Iris) — only ONE sign-text cache may stay enabled;
+  `SectionCompiler.compile` (ModernFix + OBE), `LevelRenderer.extractVisibleBlockEntities` (Sodium + OBE),
+  `ChunkBuilderMeshingTask.execute` (Iris + OBE), Lithium `BlockEntity`/chest-lid methods. None is an
+  `@Overwrite` pair; details in `QA_REPORT.md`.

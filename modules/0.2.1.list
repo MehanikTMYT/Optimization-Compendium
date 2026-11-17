@@ -1,0 +1,17 @@
+# Optimization Compendium 0.2.1 candidate = 0.2.0 with Optimized Block Entities 1.1.52 -> 1.2.6 (official Modrinth
+# release for NeoForge 26.1.2, SHA-1 bc8aa22641d2245167f63c81ca6b8ff03a832903; sources branch neoforge-26.1.2
+# commit d2be37f2). Everything else is unchanged from 0.2.0.
+optimization/official-jars/FastSuite-26.1.2-7.0.0.jar
+optimization/official-jars/FastWorkbench-26.1.2-10.0.0.jar
+optimization/FastFurnace/build/libs/FastFurnace-26.1.2-10.0.0-fleet.1.jar
+optimization/official-jars/Placebo-26.1.2-10.0.2.jar
+optimization/official-jars/Clumps-neoforge-26.1.2-26.1.2.1.jar
+optimization/official-jars/alternate_current-mc26.1-1.9.0.jar
+optimization/official-jars/servercore-neoforge-1.5.19+26.1.2.jar
+optimization/official-jars/ferritecore-9.0.0-neoforge.jar
+optimization/official-jars/modernfix-neoforge-5.27.24+mc26.1.2.jar
+optimization/official-jars-2.1/lithium-neoforge-0.24.7+mc26.1.2.jar
+optimization/official-jars-2.1/ImmediatelyFast-NeoForge-1.15.3+26.1.jar
+optimization/official-jars-2.1/obe+26.1.2-neoforge-1.2.6.jar
+optimization/MoreCulling/neoforge/build/libs/moreculling-neoforge-26.1.2-1.7.3-fleet.1.jar
+optimization/ParticleCore/build/libs/particle_core-0.3.2-fleet.1+26.1+neoforge.jar

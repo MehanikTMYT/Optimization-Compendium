@@ -3,4 +3,5 @@ ce27e03153133a883fb4caaf4aae5d125cc64f8ff93adc9fac759afab03e2b76  optimization_c
 8cda1d6a99aeed2d207408cd76921d13d6228471d12529e4ef1deef1c93958ee  optimization_compendium-0.2.0+26.1.2.jar
 9d44c37b1e27180baf93a22bb2a7cc4c45918076bb1fdaf31393f7d901bb387e  ../Staaaaaaaaaaaack/artifacts/mixed/staaaaaaaaaaaack-neoforge-26.1.2-1.8-port.2-mixed.2.jar
 c5cd7e77a8a292c8c1fe4e63690ca31744d0f8c2a62cfc67189c1b8c8380baad  ../optimization/MoreCulling/neoforge/build/libs/moreculling-neoforge-26.1.2-1.7.3-fleet.1.jar
-854324938a0cb088ae0091387547a0d377cb302e83815fa92d5ec2105f49a60b  ../optimization/ParticleCore/build/libs/particle_core-0.3.2-fleet.1+26.1+neoforge.jar
+898b7f637d8a6012ecb462c1912a5a28cf8d0e8e632ef71e62687fb98a3c609c  ../optimization/ParticleCore/build/libs/particle_core-0.3.2-fleet.1+26.1+neoforge.jar
+d973e5cdc3e53e67187adcb69b1c5787cc0979ae8d21793368c6cc9b8a5c1be7  optimization_compendium-0.2.1+26.1.2.jar

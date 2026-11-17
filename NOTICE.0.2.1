@@ -1,0 +1,31 @@
+Optimization Compendium — one mod file containing these unmodified (except where noted) mods, each under its own
+license (full texts in LICENSES/):
+  FastSuite 7.0.0, FastWorkbench 10.0.0, FastFurnace 10.0.0 (+fleet cache-invalidation fix), Placebo 10.0.2
+      — Shadows_of_Fire, MIT
+  Clumps 26.1.2.1 — Jaredlll08, MIT
+  Alternate Current 1.9.0 — SpaceWalkerRS, MIT
+  ServerCore 1.5.19 — Wesley1808, MIT; files ported from Paper/Purpur/Airplane patches are GPL-3.0 (marked in its
+      sources, both texts in LICENSES/);
+      bundles snakeyaml/dazzleconf via jar-in-jar under their own licenses
+  FerriteCore 9.0.0 — malte0811, MIT
+  ModernFix 5.27.24 — embeddedt, LGPL-3.0 (sources: https://github.com/embeddedt/ModernFix)
+  Lithium 0.24.7 — CaffeineMC (JellySquid), LGPL-3.0-only (sources: https://github.com/CaffeineMC/lithium)
+  ImmediatelyFast 1.15.3 — RaphiMC, LGPL-3.0-or-later (sources: https://github.com/RaphiMC/ImmediatelyFast) [client]
+  Optimized Block Entities 1.2.6 — maDU59, LGPL-3.0-or-later (sources: https://github.com/maDU59/OptimisedBlockEntities,
+      branch neoforge-26.1.2, commit d2be37f2) [client]
+  More Culling 1.7.3 — FX Morin, GPL-3.0-only (sources: https://github.com/fxmorin/moreculling). Fleet build 1.7.3-fleet.1:
+      Cloth Config / AutoConfig replaced by a built-in reader/writer of the same moreculling.toml (modified files
+      and originals: forks/optimization/MoreCulling, .fleet-orig/); options are edited on Sodium's More Culling page.
+  Particle Core 0.3.2 — fzzyhmstrs, MIT (sources: https://github.com/fzzyhmstrs/pc, branch neo/26.1). Fleet build
+      0.3.2-fleet.1: Kotlin config code ported to Java, Fzzy Config replaced by NeoForge ModConfigSpec; bundles
+      conditional-mixin (jar-in-jar, LGPL-3.0); 0.2.1 additionally fixes the static field order of the Java port of
+      the Kotlin object PcDisable (LOGGER/GSON declared before INSTANCE) so the client no longer crashes at mod load
+      [client]
+The LGPL/GPL components are included unmodified except More Culling and the Particle Core PcDisable field-order fix (see above); their corresponding sources are the upstream repositories at the
+listed versions. GPL-3.0 text: LICENSES/GPL-3.0.txt (LGPL-3.0 is a set of additional permissions on top of it).
+Because More Culling (and parts of ServerCore) are GPL-3.0, this combined file is distributed under GPL-3.0 terms as
+a whole; each component keeps its own licence when installed separately.
+Fleet change: FastFurnace drops its per-furnace recipe cache when the server reloads its data (see
+forks/optimization/FastFurnace, .fleet-orig/). Packaging: forks/.port-tools/merge-modjars.py.
+0.2.1 change: Optimized Block Entities 1.1.52 -> 1.2.6 (official Modrinth release for NeoForge 26.1.2,
+SHA-1 bc8aa22641d2245167f63c81ca6b8ff03a832903); every other module is unchanged from 0.2.0.
